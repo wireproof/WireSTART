@@ -558,7 +558,7 @@ struct ContentView: View {
     private var header: some View {
         HStack(spacing: 5) {
             Button { showIconPicker = true } label: {
-                Image(iconChoices.first(where: { $0.name == selectedIcon })?.preview ?? "PreviewGreenEyes")
+                Image(iconChoices.first(where: { $0.name == selectedIcon })?.preview ?? "PreviewDefault")
                     .resizable().scaledToFill().frame(width: 42, height: 42).clipShape(RoundedRectangle(cornerRadius: 11))
                     .overlay(RoundedRectangle(cornerRadius: 13).stroke(WireSTARTTheme.line))
             }.buttonStyle(.plain).accessibilityLabel("Choose app icon")
@@ -628,9 +628,9 @@ struct ContentView: View {
         }
     }
     private let iconChoices: [(label: String, name: String?, preview: String)] = [
-        ("Green", "IconGreenEyes", "PreviewGreen"), ("Red", "IconRed", "PreviewRed"), ("Blue", "IconBlue", "PreviewBlue"),
+        ("Default", nil, "PreviewDefault"), ("Green", "IconGreenEyes", "PreviewGreen"), ("Red", "IconRed", "PreviewRed"), ("Blue", "IconBlue", "PreviewBlue"),
         ("Yellow", "IconYellow", "PreviewYellow"), ("Purple", "IconPurple", "PreviewPurple"), ("Pink", "IconPink", "PreviewPink"),
-        ("Red Eyes", "IconRedEyes", "PreviewRedEyes"), ("Green Eyes", nil, "PreviewGreenEyes"), ("Blue Eyes", "IconBlueEyes", "PreviewBlueEyes")
+        ("Red Eyes", "IconRedEyes", "PreviewRedEyes"), ("Green Eyes", "IconClassicGreenEyes", "PreviewGreenEyes"), ("Blue Eyes", "IconBlueEyes", "PreviewBlueEyes")
     ]
     private let timeoutOptions: [(label: String, seconds: Int)] = [
         ("15m", 900), ("30m", 1800), ("1h", 3600), ("3h", 10800), ("6h", 21600), ("12h", 43200)
